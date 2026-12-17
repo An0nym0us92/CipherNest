@@ -15,6 +15,12 @@ node_modules/
 *.pfx
 *.env.export
 /secrets/
+*-secrets.txt
+*-app-password.txt
+*.secret
+*.secrets
+credentials*.json
+service-account*.json
 
 # ── Build output ──────────────────────────────────────────
 dist/
