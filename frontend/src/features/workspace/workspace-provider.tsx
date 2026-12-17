@@ -13,13 +13,17 @@ import { WorkspaceContext, type WorkspaceContextValue } from "./workspace-contex
  * header, no shared cache to leak through.
  */
 export function WorkspaceProvider({ children }: { children: ReactNode }) {
-  const { status } = useAuth();
+  const { status, user } = useAuth();
   const authenticated = status === "authenticated";
+  // The workspaces endpoint requires a verified email. Waiting for
+  // verification avoids caching a 403 error; the query then starts as soon as
+  // the user verifies, without a reload.
+  const verified = Boolean(user?.emailVerified);
 
   const { data, isLoading } = useQuery({
     queryKey: ["workspaces"],
     queryFn: () => api.get<WorkspaceListResponse>("/workspaces"),
-    enabled: authenticated,
+    enabled: authenticated && verified,
     staleTime: 60_000,
   });
   const workspaces = useMemo(() => data?.items ?? [], [data]);
@@ -61,10 +65,18 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       workspaces,
       activeWorkspaceId,
       activeWorkspace,
-      loading: authenticated && isLoading && workspaces.length === 0,
+      loading: authenticated && verified && isLoading && workspaces.length === 0,
       setActiveWorkspace,
     }),
-    [workspaces, activeWorkspaceId, activeWorkspace, authenticated, isLoading, setActiveWorkspace],
+    [
+      workspaces,
+      activeWorkspaceId,
+      activeWorkspace,
+      authenticated,
+      verified,
+      isLoading,
+      setActiveWorkspace,
+    ],
   );
 
   return <WorkspaceContext value={value}>{children}</WorkspaceContext>;

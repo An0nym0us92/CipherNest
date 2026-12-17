@@ -274,8 +274,13 @@ export function useChangePassword() {
 }
 
 export function useVerifyEmail() {
+  const { refresh } = useAuth();
+
   return useMutation({
     mutationFn: (token: string) => api.post<{ verified: boolean }>("/auth/verify-email", { token }),
+    // If the link was opened while signed in, update the cached user so the
+    // vault is unlocked without a reload.
+    onSuccess: () => void refresh(),
   });
 }
 

@@ -192,7 +192,8 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     const key = keyRef.current;
     void persistVaultKey(user.id, key).catch(() => {});
     // Publish the ECDH share key once - others can't send shares without it.
-    void ensureShareKey(user, key).catch(() => {});
+    // The endpoint requires a verified email, so wait until then.
+    if (user.emailVerified) void ensureShareKey(user, key).catch(() => {});
   }, [locked, user]);
 
   // Signing out (or losing the session) drops the key AND its persisted copy.
