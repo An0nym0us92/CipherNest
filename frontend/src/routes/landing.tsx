@@ -88,7 +88,7 @@ export default function LandingPage() {
             {signedIn ? (
               <Link
                 to="/dashboard"
-                className="rounded-lg bg-primary px-3.5 py-1.5 text-[13px] font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+                className="vt-btn-primary rounded-lg bg-primary px-3.5 py-1.5 font-display text-[13px] font-semibold text-primary-fg transition-colors hover:bg-primary-hover"
               >
                 Open vault
               </Link>
@@ -102,7 +102,7 @@ export default function LandingPage() {
                 </Link>
                 <Link
                   to="/signup"
-                  className="rounded-lg bg-primary px-3.5 py-1.5 text-[13px] font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+                  className="vt-btn-primary rounded-lg bg-primary px-3.5 py-1.5 font-display text-[13px] font-semibold text-primary-fg transition-colors hover:bg-primary-hover"
                 >
                   Get started
                 </Link>
@@ -114,22 +114,7 @@ export default function LandingPage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 dark:hidden"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(79,70,229,0.15) 0%, rgba(79,70,229,0.05) 45%, transparent 70%)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 hidden dark:block"
-          style={{
-            background:
-              "radial-gradient(60% 50% at 50% 0%, rgba(79,70,229,0.28) 0%, rgba(79,70,229,0.08) 45%, transparent 70%)",
-          }}
-        />
+        <div aria-hidden className="vt-hero-glow pointer-events-none absolute inset-0" />
         <div className="relative mx-auto flex max-w-6xl flex-col items-center px-4 pt-20 pb-20 text-center sm:px-6 sm:pt-28 sm:pb-24">
           <motion.div {...fadeUp()}>
             <span className="inline-flex items-center gap-2 rounded-full border border-primary-line bg-primary-soft px-3 py-1 text-xs font-medium text-primary">
@@ -143,9 +128,7 @@ export default function LandingPage() {
             className="mt-6 max-w-3xl text-4xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-fg sm:text-6xl"
           >
             Every credential you own, in one{" "}
-            <span className="bg-gradient-to-r from-[#0284c7] via-[#4f46e5] to-[#9333ea] bg-clip-text text-transparent dark:from-[#38bdf8] dark:via-[#818cf8] dark:to-[#c084fc]">
-              encrypted vault
-            </span>
+            <span className="vt-gradient-text">encrypted vault</span>
           </motion.h1>
 
           <motion.p
@@ -162,7 +145,7 @@ export default function LandingPage() {
           >
             <Link
               to={signedIn ? "/dashboard" : "/signup"}
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-fg shadow-[0_8px_30px_rgba(79,70,229,0.35)] transition-colors hover:bg-primary-hover"
+              className="vt-btn-primary inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-display text-sm font-semibold text-primary-fg transition-colors hover:bg-primary-hover"
             >
               {signedIn ? "Open your vault" : "Create your vault"}
               <ArrowRight className="size-4" />
@@ -657,7 +640,7 @@ export default function LandingPage() {
               {...fadeUp(0.05 * index)}
               className="px-4 py-4 text-center"
             >
-              <p className="bg-gradient-to-r from-[#0284c7] to-[#4f46e5] bg-clip-text text-3xl font-semibold tracking-[-0.02em] text-transparent dark:from-[#38bdf8] dark:to-[#a5b4fc]">
+              <p className="vt-gradient-text inline-block font-display text-3xl font-semibold tracking-[-0.02em]">
                 {stat.value}
               </p>
               <p className="mt-1.5 text-xs text-fg-subtle">{stat.label}</p>
@@ -724,7 +707,7 @@ export default function LandingPage() {
           </p>
           <Link
             to={signedIn ? "/dashboard" : "/signup"}
-            className="mt-7 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-fg shadow-[0_8px_30px_rgba(79,70,229,0.35)] transition-colors hover:bg-primary-hover"
+            className="vt-btn-primary mt-7 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-display text-sm font-semibold text-primary-fg transition-colors hover:bg-primary-hover"
           >
             {signedIn ? "Open your vault" : "Create your free vault"}
             <ArrowRight className="size-4" />

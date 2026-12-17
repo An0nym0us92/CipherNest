@@ -3,11 +3,18 @@
 /* Class-based dark mode so the theme can be switched without a reload. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * CipherNest theme - Material Design 3 (Material You) roles with a
+ * restrained cyberpunk edge. Semantic Tailwind tokens map to M3 color roles
+ * (primary, container, surface containers, outline, error) so every screen
+ * follows both themes without per-component color overrides.
+ */
 @theme {
   --font-sans:
     "Inter", "Inter var", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Cascadia Mono", Menlo, monospace;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Semantic surfaces - values come from the palettes below. */
   --color-canvas: var(--vt-canvas);
@@ -29,6 +36,10 @@
   --color-primary-soft: var(--vt-primary-soft);
   --color-primary-line: var(--vt-primary-line);
 
+  --color-accent: var(--vt-accent);
+  --color-accent-soft: var(--vt-accent-soft);
+  --color-accent-line: var(--vt-accent-line);
+
   --color-success: var(--vt-success);
   --color-success-soft: var(--vt-success-soft);
   --color-warning: var(--vt-warning);
@@ -39,12 +50,17 @@
 
   --color-ring: var(--vt-primary);
 
-  --radius-card: 0.75rem;
-  --radius-control: 0.5rem;
+  /* M3 shape scale, tuned a little tighter for a technical feel. */
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
 
-  --shadow-subtle: 0 1px 2px 0 rgb(16 20 40 / 0.04), 0 1px 3px 0 rgb(16 20 40 / 0.06);
-  --shadow-card: 0 1px 2px 0 rgb(16 20 40 / 0.04), 0 8px 24px -12px rgb(16 20 40 / 0.12);
-  --shadow-pop: 0 12px 40px -12px rgb(16 20 40 / 0.22), 0 2px 8px -2px rgb(16 20 40 / 0.12);
+  --shadow-subtle: 0 1px 2px 0 rgb(4 5 16 / 0.05), 0 1px 3px 0 rgb(4 5 16 / 0.07);
+  --shadow-card:
+    0 1px 2px 0 rgb(4 5 16 / 0.05), 0 14px 34px -22px rgb(4 5 16 / 0.22),
+    0 0 0 1px color-mix(in oklab, var(--vt-primary) 8%, transparent);
+  --shadow-pop:
+    0 18px 50px -18px rgb(4 5 16 / 0.42), 0 2px 10px -4px rgb(4 5 16 / 0.2),
+    0 0 0 1px color-mix(in oklab, var(--vt-primary) 10%, transparent);
 
   --animate-shimmer: shimmer 1.6s linear infinite;
 }
@@ -58,66 +74,103 @@
   }
 }
 
-/* Light palette - calm neutral canvas, restrained indigo accent. */
+/* Light palette - "daylight chrome": cool paper, ink-violet text, teal and magenta accents. */
 :root {
-  --vt-canvas: #f7f8fc;
-  --vt-surface: #ffffff;
-  --vt-surface-muted: #f2f4fa;
+  --vt-canvas: #eef1fa;
+  --vt-surface: #fbfcff;
+  --vt-surface-muted: #e8ecf8;
   --vt-elevated: #ffffff;
-  --vt-sidebar: #ffffff;
+  --vt-sidebar: #e9edf9;
 
-  --vt-line: #e6e8f1;
-  --vt-line-strong: #d3d8e6;
+  --vt-line: #cfd5ea;
+  --vt-line-strong: #aeb7d8;
 
-  --vt-fg: #0e1020;
-  --vt-fg-muted: #5d6381;
-  --vt-fg-subtle: #8b90a7;
+  --vt-fg: #0b0d1c;
+  --vt-fg-muted: #4a5275;
+  --vt-fg-subtle: #747ca0;
 
-  --vt-primary: #4f46e5;
-  --vt-primary-hover: #4338ca;
+  --vt-primary: #006c7c;
+  --vt-primary-hover: #005867;
   --vt-primary-fg: #ffffff;
-  --vt-primary-soft: #eef0fe;
-  --vt-primary-line: #d9dcfb;
+  --vt-primary-soft: #d4f3f7;
+  --vt-primary-line: #8bd8e3;
 
-  --vt-success: #15803d;
-  --vt-success-soft: #e8f7ee;
-  --vt-warning: #b45309;
-  --vt-warning-soft: #fdf3e3;
-  --vt-danger: #dc2626;
-  --vt-danger-hover: #b91c1c;
-  --vt-danger-soft: #fdeceb;
+  --vt-accent: #b21a7e;
+  --vt-accent-soft: #fbe4f5;
+  --vt-accent-line: #efb3db;
+
+  --vt-success: #0f7a4a;
+  --vt-success-soft: #ddf6e8;
+  --vt-warning: #9a5b00;
+  --vt-warning-soft: #fff0d3;
+  --vt-danger: #c41f45;
+  --vt-danger-hover: #a31536;
+  --vt-danger-soft: #ffe1e8;
+
+  --vt-accent-grad: linear-gradient(100deg, #007c8c 0%, #5b3fd6 52%, #c0258a 100%);
+
+  /* Material Design 3 role aliases for reference and future components. */
+  --md-sys-color-primary: var(--vt-primary);
+  --md-sys-color-on-primary: var(--vt-primary-fg);
+  --md-sys-color-primary-container: var(--vt-primary-soft);
+  --md-sys-color-on-primary-container: var(--vt-primary);
+  --md-sys-color-secondary: var(--vt-accent);
+  --md-sys-color-surface: var(--vt-surface);
+  --md-sys-color-surface-container: var(--vt-surface-muted);
+  --md-sys-color-surface-container-high: var(--vt-elevated);
+  --md-sys-color-outline: var(--vt-line-strong);
+  --md-sys-color-outline-variant: var(--vt-line);
+  --md-sys-color-error: var(--vt-danger);
 
   color-scheme: light;
 }
 
-/* Dark palette - true black foundation with layered near-black surfaces. */
+/* Dark palette - "neon night": obsidian surfaces, electric cyan and hot magenta. */
 .dark {
-  --vt-canvas: #090909;
-  --vt-surface: #121216;
-  --vt-surface-muted: #17171c;
-  --vt-elevated: #1b1b21;
-  --vt-sidebar: #0d0d10;
+  --vt-canvas: #05050c;
+  --vt-surface: #0b0b17;
+  --vt-surface-muted: #111124;
+  --vt-elevated: #15152c;
+  --vt-sidebar: #07070f;
 
-  --vt-line: #26262e;
-  --vt-line-strong: #35353f;
+  --vt-line: #232440;
+  --vt-line-strong: #383a60;
 
-  --vt-fg: #f2f3f8;
-  --vt-fg-muted: #a0a5bb;
-  --vt-fg-subtle: #73788e;
+  --vt-fg: #eef1ff;
+  --vt-fg-muted: #a2a8cc;
+  --vt-fg-subtle: #6f759b;
 
-  --vt-primary: #818cf8;
-  --vt-primary-hover: #9aa3ff;
-  --vt-primary-fg: #0b0b14;
-  --vt-primary-soft: #1a1b2e;
-  --vt-primary-line: #2b2d4d;
+  --vt-primary: #6ce6f2;
+  --vt-primary-hover: #9af4fc;
+  --vt-primary-fg: #04161c;
+  --vt-primary-soft: #0b2a35;
+  --vt-primary-line: #1d5968;
 
-  --vt-success: #4ade80;
-  --vt-success-soft: #10231a;
-  --vt-warning: #fbbf24;
-  --vt-warning-soft: #241c0c;
-  --vt-danger: #f87171;
-  --vt-danger-hover: #fca5a5;
-  --vt-danger-soft: #2a1414;
+  --vt-accent: #ff5cd6;
+  --vt-accent-soft: #33102b;
+  --vt-accent-line: #6b245b;
+
+  --vt-success: #65f2a6;
+  --vt-success-soft: #0c2a1d;
+  --vt-warning: #ffd166;
+  --vt-warning-soft: #2b210b;
+  --vt-danger: #ff6685;
+  --vt-danger-hover: #ff94a9;
+  --vt-danger-soft: #2e121c;
+
+  --vt-accent-grad: linear-gradient(100deg, #56e0ee 0%, #9b8cff 48%, #ff5cd6 100%);
+
+  --md-sys-color-primary: var(--vt-primary);
+  --md-sys-color-on-primary: var(--vt-primary-fg);
+  --md-sys-color-primary-container: var(--vt-primary-soft);
+  --md-sys-color-on-primary-container: var(--vt-primary);
+  --md-sys-color-secondary: var(--vt-accent);
+  --md-sys-color-surface: var(--vt-surface);
+  --md-sys-color-surface-container: var(--vt-surface-muted);
+  --md-sys-color-surface-container-high: var(--vt-elevated);
+  --md-sys-color-outline: var(--vt-line-strong);
+  --md-sys-color-outline-variant: var(--vt-line);
+  --md-sys-color-error: var(--vt-danger);
 
   color-scheme: dark;
 }
@@ -130,10 +183,38 @@
   html {
     -webkit-text-size-adjust: 100%;
     scrollbar-gutter: stable;
+    background-color: var(--color-canvas);
   }
 
   body {
     background-color: var(--color-canvas);
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--color-line) 42%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-line) 42%, transparent) 1px,
+        transparent 1px
+      ),
+      radial-gradient(
+        62rem 34rem at 6% -12%,
+        color-mix(in oklab, var(--color-primary) 16%, transparent),
+        transparent 62%
+      ),
+      radial-gradient(
+        48rem 30rem at 102% -4%,
+        color-mix(in oklab, var(--color-accent) 12%, transparent),
+        transparent 60%
+      );
+    background-size:
+      48px 48px,
+      48px 48px,
+      auto,
+      auto;
+    background-attachment: fixed;
     color: var(--color-fg);
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -145,14 +226,20 @@
       color 180ms ease;
   }
 
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-ring);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-primary) 22%, transparent);
+    background: color-mix(in oklab, var(--color-accent) 24%, transparent);
   }
 
   table {
@@ -176,7 +263,7 @@
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-fg-subtle);
+    background: var(--color-primary);
     background-clip: content-box;
   }
 }
@@ -220,10 +307,10 @@
   /* Dotted backdrop used by the landing hero. */
   .bg-dot-grid {
     background-image: radial-gradient(
-      color-mix(in oklab, var(--color-fg) 12%, transparent) 1px,
-      transparent 0
+      color-mix(in oklab, var(--color-primary) 28%, transparent) 1px,
+      transparent 1.2px
     );
-    background-size: 22px 22px;
+    background-size: 24px 24px;
   }
 
   .text-balance {
@@ -240,6 +327,201 @@
     background-size: 200% 100%;
     animation: var(--animate-shimmer);
   }
+}
+
+/* M3 surface treatment for cards: tonal top sheen plus a short neon filament. */
+.vt-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-primary) 6%, var(--color-surface)) 0%,
+    var(--color-surface) 110px
+  );
+}
+
+.vt-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 38%;
+  max-width: 220px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent), transparent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Filled primary button - crisp M3 state layer with restrained glow. */
+.vt-btn-primary {
+  background-image: linear-gradient(
+    120deg,
+    var(--color-primary) 0%,
+    color-mix(in oklab, var(--color-primary) 82%, var(--color-accent)) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 30%, transparent),
+    0 10px 26px -14px color-mix(in oklab, var(--color-primary) 78%, transparent);
+}
+
+.vt-btn-primary:hover {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, white 34%, transparent),
+    0 12px 30px -12px color-mix(in oklab, var(--color-primary) 85%, transparent);
+}
+
+/* Modal scrim and elevated dialog glow. */
+.vt-overlay {
+  background: color-mix(in oklab, #05050c 68%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.vt-dialog {
+  box-shadow:
+    var(--shadow-pop),
+    0 0 0 1px color-mix(in oklab, var(--color-primary) 14%, transparent),
+    0 0 64px -24px color-mix(in oklab, var(--color-accent) 38%, transparent);
+}
+
+/* App chrome. */
+.vt-topbar {
+  background: color-mix(in oklab, var(--color-canvas) 84%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--color-primary) 20%, var(--color-line));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px -28px color-mix(in oklab, var(--color-primary) 75%, transparent);
+}
+
+.vt-sidebar {
+  background: linear-gradient(
+    180deg,
+    var(--color-sidebar),
+    color-mix(in oklab, var(--color-sidebar) 88%, var(--color-primary) 12%)
+  );
+  border-right-color: color-mix(in oklab, var(--color-primary) 16%, var(--color-line));
+}
+
+.vt-logo {
+  filter: drop-shadow(0 0 8px color-mix(in oklab, var(--color-primary) 34%, transparent));
+}
+
+/* Hero / marketing accents. */
+.vt-hero-glow {
+  background:
+    radial-gradient(
+      55% 48% at 48% 0%,
+      color-mix(in oklab, var(--color-primary) 22%, transparent) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      42% 44% at 78% 8%,
+      color-mix(in oklab, var(--color-accent) 16%, transparent) 0%,
+      transparent 70%
+    );
+}
+
+.vt-gradient-text {
+  background-image: var(--vt-accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Category icon tiles - shared by vault lists, palette, dashboard and audit. */
+.cat-primary {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-line);
+  color: var(--color-primary);
+}
+
+.cat-cyan {
+  background: color-mix(in oklab, #0891b2 12%, var(--color-surface));
+  border-color: color-mix(in oklab, #0891b2 34%, var(--color-line));
+  color: #0e7490;
+}
+
+.cat-mint {
+  background: color-mix(in oklab, #059669 12%, var(--color-surface));
+  border-color: color-mix(in oklab, #059669 34%, var(--color-line));
+  color: #0f7a4a;
+}
+
+.cat-violet {
+  background: color-mix(in oklab, #7c3aed 11%, var(--color-surface));
+  border-color: color-mix(in oklab, #7c3aed 32%, var(--color-line));
+  color: #5b45c9;
+}
+
+.cat-amber {
+  background: color-mix(in oklab, #d97706 12%, var(--color-surface));
+  border-color: color-mix(in oklab, #d97706 34%, var(--color-line));
+  color: #9a5b00;
+}
+
+.cat-magenta {
+  background: color-mix(in oklab, #db2777 11%, var(--color-surface));
+  border-color: color-mix(in oklab, #db2777 32%, var(--color-line));
+  color: #b01c7e;
+}
+
+.cat-rose {
+  background: color-mix(in oklab, #e11d48 11%, var(--color-surface));
+  border-color: color-mix(in oklab, #e11d48 32%, var(--color-line));
+  color: #be123c;
+}
+
+.cat-slate {
+  background: color-mix(in oklab, #64748b 12%, var(--color-surface));
+  border-color: color-mix(in oklab, #64748b 32%, var(--color-line));
+  color: #475569;
+}
+
+.dark .cat-cyan {
+  background: color-mix(in oklab, #22d3ee 14%, var(--color-surface));
+  border-color: color-mix(in oklab, #22d3ee 34%, var(--color-line));
+  color: #67e8f9;
+}
+
+.dark .cat-mint {
+  background: color-mix(in oklab, #34d399 13%, var(--color-surface));
+  border-color: color-mix(in oklab, #34d399 32%, var(--color-line));
+  color: #6ee7b7;
+}
+
+.dark .cat-violet {
+  background: color-mix(in oklab, #a78bfa 15%, var(--color-surface));
+  border-color: color-mix(in oklab, #a78bfa 34%, var(--color-line));
+  color: #c4b5fd;
+}
+
+.dark .cat-amber {
+  background: color-mix(in oklab, #fbbf24 13%, var(--color-surface));
+  border-color: color-mix(in oklab, #fbbf24 32%, var(--color-line));
+  color: #fde68a;
+}
+
+.dark .cat-magenta {
+  background: color-mix(in oklab, #f472b6 14%, var(--color-surface));
+  border-color: color-mix(in oklab, #f472b6 32%, var(--color-line));
+  color: #f9a8d4;
+}
+
+.dark .cat-rose {
+  background: color-mix(in oklab, #fb7185 14%, var(--color-surface));
+  border-color: color-mix(in oklab, #fb7185 32%, var(--color-line));
+  color: #fda4af;
+}
+
+.dark .cat-slate {
+  background: color-mix(in oklab, #94a3b8 14%, var(--color-surface));
+  border-color: color-mix(in oklab, #94a3b8 32%, var(--color-line));
+  color: #cbd5e1;
+}
+
+/* Sonner toasts follow the M3 surfaces. */
+[data-sonner-toaster] {
+  --normal-bg: var(--color-elevated);
+  --normal-border: var(--color-line-strong);
+  --normal-text: var(--color-fg);
+  font-family: var(--font-sans);
 }
 
 /* Honour the operating system's reduced-motion setting everywhere. */

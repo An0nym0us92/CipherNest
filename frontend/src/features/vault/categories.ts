@@ -74,7 +74,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Login",
     description: "Username and password for a site or application.",
     icon: Globe,
-    accent: "bg-primary-soft text-primary border-primary-line",
+    accent: "cat-primary",
     envField: "password",
     subtitleField: "username",
     fields: [
@@ -90,8 +90,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "API key",
     description: "Access tokens, personal access keys, webhook secrets.",
     icon: KeyRound,
-    accent:
-      "bg-[#eef6ff] text-[#1d4ed8] border-[#cfe0ff] dark:bg-[#111a33] dark:text-[#93b4ff] dark:border-[#1f2d52]",
+    accent: "cat-cyan",
     envField: "token",
     subtitleField: "service",
     fields: [
@@ -115,8 +114,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Database",
     description: "Connection details for Postgres, MySQL, Mongo and friends.",
     icon: Database,
-    accent:
-      "bg-[#eefaf3] text-[#15803d] border-[#cdebda] dark:bg-[#0e2318] dark:text-[#5fd394] dark:border-[#1b3c29]",
+    accent: "cat-mint",
     envField: "connectionString",
     subtitleField: "host",
     fields: [
@@ -164,8 +162,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Server",
     description: "Hosts, SSH users, keys and passphrases.",
     icon: Server,
-    accent:
-      "bg-[#f4f0ff] text-[#6d28d9] border-[#e0d7ff] dark:bg-[#1a142e] dark:text-[#b9a4ff] dark:border-[#2f2552]",
+    accent: "cat-violet",
     envField: "password",
     subtitleField: "host",
     fields: [
@@ -197,8 +194,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Cloud",
     description: "AWS, GCP, Azure, Cloudflare, Vercel, domains and CDN credentials.",
     icon: Cloud,
-    accent:
-      "bg-[#eef4ff] text-[#3b5bdb] border-[#d5e2ff] dark:bg-[#101a33] dark:text-[#9db8ff] dark:border-[#22305c]",
+    accent: "cat-cyan",
     envField: "secretAccessKey",
     subtitleField: "provider",
     fields: [
@@ -260,8 +256,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     description:
       "A set of KEY=VALUE pairs - a whole .env file in one item. Attach the raw file too if you like.",
     icon: Variable,
-    accent:
-      "bg-[#ecfdf5] text-[#047857] border-[#c9f0dd] dark:bg-[#0c241b] dark:text-[#6ee7b7] dark:border-[#173f2d]",
+    accent: "cat-mint",
     envField: "variables",
     subtitleField: "project",
     fields: [
@@ -297,8 +292,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Network",
     description: "Network names, VPN providers and shared secrets.",
     icon: Wifi,
-    accent:
-      "bg-[#eff9fb] text-[#0e7490] border-[#cbe9f1] dark:bg-[#0c2228] dark:text-[#67e8f9] dark:border-[#164050]",
+    accent: "cat-cyan",
     envField: "password",
     subtitleField: "network",
     fields: [
@@ -328,8 +322,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     description:
       "SSH, GPG/PGP and TLS key material. Attach PEM/PPK files directly on the saved item.",
     icon: FileKey,
-    accent:
-      "bg-[#f5f3ff] text-[#7c3aed] border-[#e4dcff] dark:bg-[#1d1433] dark:text-[#c4b5fd] dark:border-[#352659]",
+    accent: "cat-violet",
     envField: "keyMaterial",
     subtitleField: "keyType",
     fields: [
@@ -361,8 +354,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Recovery",
     description: "One-time backup codes for account recovery.",
     icon: ShieldCheck,
-    accent:
-      "bg-[#fff7ed] text-[#b45309] border-[#f7e2c3] dark:bg-[#271b0b] dark:text-[#fbbf24] dark:border-[#4a3415]",
+    accent: "cat-amber",
     envField: "value",
     subtitleField: "issuer",
     fields: [
@@ -392,8 +384,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "License",
     description: "Software licences and activation keys.",
     icon: BadgeCheck,
-    accent:
-      "bg-[#fdf2f8] text-[#be185d] border-[#f6d4e4] dark:bg-[#2a0f1d] dark:text-[#f9a8d4] dark:border-[#4d1d35]",
+    accent: "cat-magenta",
     envField: "value",
     subtitleField: "issuer",
     fields: [
@@ -422,8 +413,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Payment",
     description: "Payment gateways, merchant dashboards, store and accounting credentials.",
     icon: CreditCard,
-    accent:
-      "bg-[#fff1f2] text-[#be123c] border-[#fbd5dc] dark:bg-[#2b1016] dark:text-[#fda4af] dark:border-[#4c1d27]",
+    accent: "cat-rose",
     envField: "apiKey",
     subtitleField: "provider",
     fields: [
@@ -461,8 +451,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Email",
     description: "SMTP, IMAP/POP, transactional email APIs, bots and webhooks.",
     icon: Mail,
-    accent:
-      "bg-[#eff6ff] text-[#1d4ed8] border-[#d3e3fd] dark:bg-[#0f1c33] dark:text-[#93c5fd] dark:border-[#1e3358]",
+    accent: "cat-cyan",
     envField: "apiKey",
     subtitleField: "provider",
     fields: [
@@ -494,8 +483,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Identity",
     description: "OAuth apps, SAML certificates, identity-provider secrets and MFA recovery.",
     icon: Fingerprint,
-    accent:
-      "bg-[#fdf4ff] text-[#a21caf] border-[#f5d0fe] dark:bg-[#2a1030] dark:text-[#f0abfc] dark:border-[#4a1d52]",
+    accent: "cat-magenta",
     envField: "clientSecret",
     subtitleField: "provider",
     fields: [
@@ -540,8 +528,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     description:
       "Android keystores, iOS signing, Play Console, App Store Connect and Firebase. Attach keystore files to the saved item.",
     icon: Smartphone,
-    accent:
-      "bg-[#f0fdf4] text-[#15803d] border-[#d3f2dd] dark:bg-[#0d2318] dark:text-[#86efac] dark:border-[#1c3d2b]",
+    accent: "cat-mint",
     envField: "apiKey",
     subtitleField: "platform",
     fields: [
@@ -586,8 +573,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Crypto",
     description: "Wallet seed phrases, private keys, exchange and RPC credentials.",
     icon: Coins,
-    accent:
-      "bg-[#fefce8] text-[#a16207] border-[#f5e9b8] dark:bg-[#281f08] dark:text-[#fde047] dark:border-[#4a3a12]",
+    accent: "cat-amber",
     warning:
       "Seed phrases and private keys control real funds. CipherNest has not been independently security-audited - do not store keys that protect real funds here until it has been.",
     envField: "privateKey",
@@ -638,8 +624,7 @@ export const CATEGORIES: Record<SecretCategory, CategoryMeta> = {
     short: "Personal",
     description: "Device passcodes, computer accounts and password-protected files.",
     icon: User,
-    accent:
-      "bg-[#f8fafc] text-[#475569] border-[#e2e8f0] dark:bg-[#1a2230] dark:text-[#94a3b8] dark:border-[#2b3648]",
+    accent: "cat-slate",
     envField: "password",
     subtitleField: "item",
     fields: [

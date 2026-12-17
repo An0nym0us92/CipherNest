@@ -77,7 +77,7 @@ export function SidebarNav({
                 transition={
                   reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }
                 }
-                className="absolute inset-0 rounded-[var(--radius-control)] border border-primary-line bg-primary-soft"
+                className="absolute inset-0 rounded-[var(--radius-control)] border border-primary-line bg-primary-soft shadow-[inset_2px_0_0_var(--color-primary)]"
               />
             ) : null}
             <item.icon className="relative size-4 shrink-0" />
@@ -110,7 +110,7 @@ export function Sidebar() {
       initial={false}
       animate={{ width: collapsed ? COLLAPSED_WIDTH : EXPANDED_WIDTH }}
       transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 34 }}
-      className="hidden shrink-0 flex-col overflow-hidden border-r border-line bg-sidebar lg:flex"
+      className="vt-sidebar hidden shrink-0 flex-col overflow-hidden border-r border-line bg-sidebar lg:flex"
     >
       <div className={cn("flex h-14 items-center px-4", collapsed && "justify-center")}>
         <Link to="/dashboard" className="rounded-md" aria-label="CipherNest dashboard">

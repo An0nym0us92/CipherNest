@@ -41,7 +41,7 @@ export function DialogContent({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration }}
-          className="fixed inset-0 z-50 bg-[#0b0b14]/55 backdrop-blur-[2px]"
+          className="vt-overlay fixed inset-0 z-50"
         />
       </DialogPrimitive.Overlay>
 
@@ -52,7 +52,7 @@ export function DialogContent({
           exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: 4 }}
           transition={{ duration, ease: [0.16, 1, 0.3, 1] }}
           className={cn(
-            "fixed top-1/2 left-1/2 z-50 flex max-h-[92dvh] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-elevated shadow-pop",
+            "vt-dialog fixed top-1/2 left-1/2 z-50 flex max-h-[92dvh] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-elevated shadow-pop",
             className,
           )}
         >
@@ -127,7 +127,7 @@ export function SheetContent({ title, children, className }: SheetContentProps) 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration }}
-          className="fixed inset-0 z-50 bg-[#0b0b14]/55 backdrop-blur-[2px]"
+          className="vt-overlay fixed inset-0 z-50"
         />
       </DialogPrimitive.Overlay>
 
@@ -138,7 +138,7 @@ export function SheetContent({ title, children, className }: SheetContentProps) 
           exit={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
           transition={{ duration, ease: [0.16, 1, 0.3, 1] }}
           className={cn(
-            "fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-hidden border-r border-line bg-sidebar shadow-pop",
+            "vt-dialog fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-hidden border-r border-line bg-sidebar shadow-pop",
             className,
           )}
         >

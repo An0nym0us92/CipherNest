@@ -11,7 +11,7 @@ export function LogoMark({ className }: { className?: string }) {
       alt=""
       aria-hidden
       draggable={false}
-      className={cn("size-7 shrink-0 object-contain select-none", className)}
+      className={cn("vt-logo size-7 shrink-0 object-contain select-none", className)}
     />
   );
 }
@@ -40,7 +40,12 @@ export function Logo({ className, markClassName, size = "md", showWordmark = tru
     <span className={cn("inline-flex items-center gap-2", className)}>
       <LogoMark className={cn(MARK_SIZE[size], markClassName)} />
       {showWordmark ? (
-        <span className={cn("font-semibold tracking-[-0.02em] text-fg", WORDMARK_SIZE[size])}>
+        <span
+          className={cn(
+            "font-display font-semibold tracking-[-0.02em] text-fg",
+            WORDMARK_SIZE[size],
+          )}
+        >
           CipherNest
         </span>
       ) : null}

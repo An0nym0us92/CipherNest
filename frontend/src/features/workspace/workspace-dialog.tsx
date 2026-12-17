@@ -9,13 +9,13 @@ import type { WorkspaceDto } from "@/types/api";
 import { useCreateWorkspace, useUpdateWorkspace } from "./queries";
 
 const ORG_COLORS = [
-  "#6366f1",
-  "#0ea5e9",
-  "#10b981",
-  "#f59e0b",
-  "#ef4444",
-  "#8b5cf6",
-  "#ec4899",
+  "#0891b2",
+  "#7c3aed",
+  "#db2777",
+  "#059669",
+  "#d97706",
+  "#e11d48",
+  "#2563eb",
   "#64748b",
 ];
 
@@ -141,7 +141,7 @@ function WorkspaceForm({ onOpenChange, workspace }: WorkspaceDialogProps) {
                 className="size-6 rounded-full border-2 transition-transform hover:scale-110"
                 style={{
                   backgroundColor: option,
-                  borderColor: color === option ? "var(--fg)" : "transparent",
+                  borderColor: color === option ? "var(--color-fg)" : "transparent",
                 }}
               />
             ))}

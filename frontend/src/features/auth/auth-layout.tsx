@@ -64,7 +64,11 @@ export function AuthLayout({ title, description, children, footer }: AuthLayoutP
       <div className="relative hidden overflow-hidden border-l border-line bg-surface lg:flex lg:w-[46%] lg:flex-col lg:justify-center">
         <div className="absolute inset-0 bg-dot-grid opacity-40" aria-hidden />
         <div
-          className="absolute -top-24 -right-16 size-80 rounded-full bg-primary/15 blur-3xl"
+          className="absolute -top-24 -right-16 size-80 rounded-full bg-primary/20 blur-3xl"
+          aria-hidden
+        />
+        <div
+          className="absolute -bottom-24 -left-16 size-72 rounded-full bg-accent/10 blur-3xl"
           aria-hidden
         />
         <div className="relative z-10 flex flex-col gap-8 px-12">

@@ -37,13 +37,13 @@ export function ConfirmDialog({
   return (
     <AlertDialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialogPrimitive.Portal>
-        <AlertDialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#0b0b14]/55 backdrop-blur-[2px]" />
+        <AlertDialogPrimitive.Overlay className="vt-overlay fixed inset-0 z-50" />
         <AlertDialogPrimitive.Content asChild>
           <motion.div
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed top-1/2 left-1/2 z-50 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-card)] border border-line bg-elevated p-5 shadow-pop"
+            className="vt-dialog fixed top-1/2 left-1/2 z-50 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-card)] border border-line bg-elevated p-5 shadow-pop"
           >
             <div className="flex gap-3.5">
               <div

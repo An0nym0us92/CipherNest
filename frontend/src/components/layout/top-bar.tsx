@@ -16,7 +16,7 @@ export function TopBar() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-line bg-canvas/85 px-3 backdrop-blur-md sm:px-4">
+    <header className="vt-topbar sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 px-3 sm:px-4">
       <Button
         variant="ghost"
         size="icon-sm"
