@@ -134,7 +134,7 @@ The full walkthrough is in [docs/deployment.md](docs/deployment.md).
 3. Set `CROSS_SITE_COOKIES=true` and `CORS_ORIGINS` on the API so session cookies work across
    the two Vercel domains.
 
-The placeholder domain in the metadata files is `https://ciphernest.vercel.app`.
+The deployed web app URL used in the metadata files is `https://ciphernest-vault.vercel.app`.
 
 ---
 

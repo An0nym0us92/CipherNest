@@ -59,8 +59,8 @@ describe("one-time share link crypto", () => {
 describe("share link URLs", () => {
   it("puts the key in the fragment and reads it back", () => {
     const key = createShareLinkKey();
-    const url = buildShareLinkUrl("link-id", key, "https://ciphernest.vercel.app");
-    expect(url).toBe(`https://ciphernest.vercel.app/share/link-id#k=${key}`);
+    const url = buildShareLinkUrl("link-id", key, "https://ciphernest-vault.vercel.app");
+    expect(url).toBe(`https://ciphernest-vault.vercel.app/share/link-id#k=${key}`);
     expect(readShareLinkKey(new URL(url).hash)).toBe(key);
     expect(readShareLinkKey("")).toBeNull();
     expect(readShareLinkKey("#k=short")).toBeNull();

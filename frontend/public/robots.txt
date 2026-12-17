@@ -16,4 +16,4 @@ Disallow: /audit
 Disallow: /activity
 Disallow: /sharing
 
-Sitemap: https://ciphernest.vercel.app/sitemap.xml
+Sitemap: https://ciphernest-vault.vercel.app/sitemap.xml
