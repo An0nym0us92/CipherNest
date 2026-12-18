@@ -32,23 +32,21 @@ Releases: [An0nym0us92/CipherNest/releases](https://github.com/An0nym0us92/Ciphe
 
 ## Screenshots
 
-|                           Landing page                            |                    Create your vault                    |
-| :---------------------------------------------------------------: | :-----------------------------------------------------: |
-|         ![Landing page](docs/screenshots/01-landing.png)          |     ![Sign up page](docs/screenshots/02-signup.png)     |
-|                      **Email verification**                       |                 **6-digit code dialog**                 |
-| ![Email verification wall](docs/screenshots/03-verify-email.png)  |    ![OTP dialog](docs/screenshots/04-otp-dialog.png)    |
-|                           **Dashboard**                           |                        **Vault**                        |
-|          ![Dashboard](docs/screenshots/05-dashboard.png)          |         ![Vault](docs/screenshots/06-vault.png)         |
-|                         **Secret detail**                         |                 **Security dashboard**                  |
-|      ![Secret detail](docs/screenshots/07-secret-detail.png)      | ![Security dashboard](docs/screenshots/08-security.png) |
-|                        **Command palette**                        |                  **Browser extension**                  |
-|    ![Command palette](docs/screenshots/09-command-palette.png)    |  ![Extension popup](docs/screenshots/10-extension.png)  |
-|            **Extension autofill on a demo login page**            |                                                         |
-| ![Extension autofill](docs/screenshots/11-extension-autofill.png) |                                                         |
+|                           Landing page                           |                         Create your vault                          |
+| :--------------------------------------------------------------: | :----------------------------------------------------------------: |
+|         ![Landing page](docs/screenshots/01-landing.png)         |          ![Sign up page](docs/screenshots/02-signup.png)           |
+|                      **Email verification**                      |                      **6-digit code dialog**                       |
+| ![Email verification wall](docs/screenshots/03-verify-email.png) |         ![OTP dialog](docs/screenshots/04-otp-dialog.png)          |
+|                          **Dashboard**                           |                             **Vault**                              |
+|         ![Dashboard](docs/screenshots/05-dashboard.png)          |              ![Vault](docs/screenshots/06-vault.png)               |
+|                        **Secret detail**                         |                       **Security dashboard**                       |
+|     ![Secret detail](docs/screenshots/07-secret-detail.png)      |      ![Security dashboard](docs/screenshots/08-security.png)       |
+|                       **Command palette**                        |             **Browser extension: popup and autofill**              |
+|   ![Command palette](docs/screenshots/09-command-palette.png)    | ![Extension popup and autofill](docs/screenshots/10-extension.png) |
 
 All screenshots were taken on the live deployment.
 
-A screen recording of the web app and the extension is in [Testing and walkthrough](#testing-and-walkthrough).
+Walkthrough videos play directly in [Testing and walkthrough](#testing-and-walkthrough).
 
 ---
 
@@ -253,10 +251,32 @@ docker-compose.yml  self-hosted stack: db, api, web (nginx)
 
 ## Testing and walkthrough
 
-- **Web app walkthrough (WebM video, 56 s):** [docs/walkthrough.webm](docs/walkthrough.webm) — sign in, browse the vault, reveal and copy a password, create a new encrypted secret, search, create and open a one-time share link (then show it is consumed), lock the vault and unlock it again.
-- **Browser extension walkthrough (WebM video, 9 s):** [docs/walkthrough-extension.webm](docs/walkthrough-extension.webm) — load the unpacked extension, point it at the live API and web app, sign in inside the popup and search the vault.
-- **Extension autofill (WebM video, 14 s):** [docs/walkthrough-autofill.webm](docs/walkthrough-autofill.webm) — click **Fill** in the popup and watch the username and password land in a demo login form.
-- All videos are also attached to the [latest release](https://github.com/An0nym0us92/CipherNest/releases/latest). Sign up and email verification with the 6-digit code were done on the live site; the screenshots above show each step.
+### Web app walkthrough (56 s)
+
+[![Web app walkthrough](docs/walkthrough.gif)](docs/walkthrough.webm)
+
+Sign in, browse the vault, reveal and copy a password, create a new encrypted secret, search, create and open a one-time share link (then show it is consumed), lock the vault and unlock it again.
+
+Full-quality video: [docs/walkthrough.webm](docs/walkthrough.webm)
+
+### Browser extension walkthrough (9 s)
+
+[![Browser extension walkthrough](docs/walkthrough-extension.gif)](docs/walkthrough-extension.webm)
+
+Load the unpacked extension, point it at the live API and web app, sign in inside the popup and search the vault.
+
+Full-quality video: [docs/walkthrough-extension.webm](docs/walkthrough-extension.webm)
+
+### Extension autofill (14 s)
+
+[![Extension autofill](docs/walkthrough-autofill.gif)](docs/walkthrough-autofill.webm)
+
+Click **Fill** in the popup and watch the username and password land in a demo login form.
+
+Full-quality video: [docs/walkthrough-autofill.webm](docs/walkthrough-autofill.webm)
+
+The GIF previews play directly in this README. The full-quality WebM videos are linked above and attached to the [latest release](https://github.com/An0nym0us92/CipherNest/releases/latest). Sign up and email verification with the 6-digit code were done on the live site; the screenshots above show each step.
+
 - **Manual checklist:** sign up at `/signup` -> verify with the emailed code -> create a secret -> reload (vault stays unlocked) -> **Lock vault** -> unlock with the password -> share a one-time link -> open it once -> sign in on the extension -> autofill a login form.
 - **Automated:** backend and frontend unit suites, Playwright end-to-end journeys (`frontend/e2e/vault.spec.ts`), and the GitHub Actions CI workflow (`.github/workflows/ci.yml`) running lint, backend and frontend checks on every push.
 
@@ -278,16 +298,17 @@ docker-compose.yml  self-hosted stack: db, api, web (nginx)
 
 ## Documentation
 
-| File                                                               | Content                                                                   |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| [docs/security.md](docs/security.md)                               | encryption architecture, session security, abuse limits, known trade-offs |
-| [docs/deployment.md](docs/deployment.md)                           | Docker self-host and Vercel + Neon walkthrough                            |
-| [docs/walkthrough.webm](docs/walkthrough.webm)                     | screen recording of the web app walkthrough                               |
-| [docs/walkthrough-extension.webm](docs/walkthrough-extension.webm) | extension popup sign-in and vault recording                               |
-| [docs/walkthrough-autofill.webm](docs/walkthrough-autofill.webm)   | extension autofill recording                                              |
-| [docs/screenshots](docs/screenshots)                               | screenshots of the live app and the extension                             |
-| [extension/README.md](extension/README.md)                         | extension install, browser support and usage                              |
-| [CONTRIBUTING.md](CONTRIBUTING.md)                                 | development rules and pull-request checklist                              |
+| File                                                                                                                                                                           | Content                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| [docs/security.md](docs/security.md)                                                                                                                                           | encryption architecture, session security, abuse limits, known trade-offs |
+| [docs/deployment.md](docs/deployment.md)                                                                                                                                       | Docker self-host and Vercel + Neon walkthrough                            |
+| [docs/walkthrough.webm](docs/walkthrough.webm)                                                                                                                                 | screen recording of the web app walkthrough                               |
+| [docs/walkthrough-extension.webm](docs/walkthrough-extension.webm)                                                                                                             | extension popup sign-in and vault recording                               |
+| [docs/walkthrough-autofill.webm](docs/walkthrough-autofill.webm)                                                                                                               | extension autofill recording                                              |
+| [docs/walkthrough.gif](docs/walkthrough.gif), [docs/walkthrough-extension.gif](docs/walkthrough-extension.gif), [docs/walkthrough-autofill.gif](docs/walkthrough-autofill.gif) | inline GIF previews shown in Testing and walkthrough                      |
+| [docs/screenshots](docs/screenshots)                                                                                                                                           | screenshots of the live app and the extension                             |
+| [extension/README.md](extension/README.md)                                                                                                                                     | extension install, browser support and usage                              |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                                                                                                                                             | development rules and pull-request checklist                              |
 
 ---
 
