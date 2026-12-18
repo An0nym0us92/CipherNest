@@ -15,10 +15,40 @@ encryption with Argon2id key derivation. The server stores ciphertext and nothin
 [![Prisma](https://img.shields.io/badge/Prisma%207-PostgreSQL-2D3748?logo=prisma&logoColor=white)](backend)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](backend/tsconfig.json)
 [![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)](docker-compose.yml)
+[![Live app](https://img.shields.io/badge/Live%20app-ciphernest--vault.vercel.app-6d7cff?logo=vercel&logoColor=white)](https://ciphernest-vault.vercel.app)
+[![Latest release](https://img.shields.io/github/v/release/An0nym0us92/CipherNest)](https://github.com/An0nym0us92/CipherNest/releases/latest)
 
-**[What it does](#what-it-does) · [Encryption model](#encryption-model) · [Run locally](#run-locally) · [Docker](#docker-self-hosted) · [Vercel + Neon](#vercel--neon) · [Docs](#documentation)**
+**[Live app](https://ciphernest-vault.vercel.app) · [Screenshots](#screenshots) · [What it does](#what-it-does) · [Browser extension](#browser-extension) · [Encryption model](#encryption-model) · [Run locally](#run-locally) · [Docker](#docker-self-hosted) · [Vercel + Neon](#vercel--neon) · [Testing](#testing-and-walkthrough) · [Docs](#documentation)**
 
 </div>
+
+---
+
+**Try it now:** <https://ciphernest-vault.vercel.app> — create a free account and open your vault.
+API health: <https://ciphernest-vault-api.vercel.app/api/health> ·
+Releases: [An0nym0us92/CipherNest/releases](https://github.com/An0nym0us92/CipherNest/releases)
+
+---
+
+## Screenshots
+
+|                           Landing page                            |                    Create your vault                    |
+| :---------------------------------------------------------------: | :-----------------------------------------------------: |
+|         ![Landing page](docs/screenshots/01-landing.png)          |     ![Sign up page](docs/screenshots/02-signup.png)     |
+|                      **Email verification**                       |                 **6-digit code dialog**                 |
+| ![Email verification wall](docs/screenshots/03-verify-email.png)  |    ![OTP dialog](docs/screenshots/04-otp-dialog.png)    |
+|                           **Dashboard**                           |                        **Vault**                        |
+|          ![Dashboard](docs/screenshots/05-dashboard.png)          |         ![Vault](docs/screenshots/06-vault.png)         |
+|                         **Secret detail**                         |                 **Security dashboard**                  |
+|      ![Secret detail](docs/screenshots/07-secret-detail.png)      | ![Security dashboard](docs/screenshots/08-security.png) |
+|                        **Command palette**                        |                  **Browser extension**                  |
+|    ![Command palette](docs/screenshots/09-command-palette.png)    |  ![Extension popup](docs/screenshots/10-extension.png)  |
+|            **Extension autofill on a demo login page**            |                                                         |
+| ![Extension autofill](docs/screenshots/11-extension-autofill.png) |                                                         |
+
+All screenshots were taken on the live deployment.
+
+A screen recording of the web app and the extension is in [Testing and walkthrough](#testing-and-walkthrough).
 
 ---
 
@@ -55,6 +85,40 @@ flowchart LR
 | **Sharing** | End-to-end encrypted sharing between accounts (ECDH P-256), one-time encrypted share links, emergency access with a wait period                                    |
 | **Tools**   | Command palette (`Ctrl+K`), security dashboard, password health audit, breach check with k-anonymity, Wi-Fi QR codes, CSV and `.env` import, encrypted JSON backup |
 | **Clients** | Installable PWA, Manifest V3 browser extension with autofill and password-free pairing, light and dark themes, responsive layout                                   |
+
+---
+
+## Browser extension
+
+`extension/` is a Manifest V3 browser extension that unlocks your CipherNest vault from the toolbar and fills logins on the sites you visit. Secrets are fetched as ciphertext and decrypted inside the extension with the same AES-256-GCM format as the web app.
+
+| Topic                  | Details                                                                                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Supported browsers** | Google Chrome, Microsoft Edge and other Chromium-based browsers with Manifest V3. Built and tested on Chrome. Firefox and Safari are not supported.                                                           |
+| **Permissions**        | `storage`, `tabs`, `clipboardWrite` and host access (`<all_urls>`) so the content script can fill forms and detect submitted logins.                                                                          |
+| **Sign-in**            | Email and password inside the popup, plus the 6-digit authenticator code when TOTP is enabled. Argon2id derivation runs in the popup - your password never leaves the extension.                              |
+| **Unlock and lock**    | The unwrapped vault key lives only in `chrome.storage.session` (RAM, cleared on browser close). **Lock** wipes it; sign-out also revokes the server session.                                                  |
+| **Autofill**           | Items whose website matches the current tab are listed first under **On this site**. **Fill** writes the username and password into the last normal tab using real input events (works with React/Vue forms). |
+| **Auto-save**          | On by default: a submitted login form is encrypted and saved directly while you are signed in and unlocked. Off: the popup shows **Save this login?** instead. The checkbox is in the vault footer.           |
+| **Search and refresh** | Search filters the loaded items; the popup re-fetches on open, every minute while open, and on refocus. The header button toggles light and dark themes.                                                      |
+
+### Install the extension (unpacked)
+
+1. Download or clone this repository.
+2. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge) and turn on **Developer mode**.
+3. Click **Load unpacked** and select the `extension/` folder. Pin CipherNest to the toolbar.
+4. Click the CipherNest icon, then **Get started**.
+5. Open **Server settings** and point the extension at your instance:
+   - **API server**: `https://ciphernest-vault-api.vercel.app` for the hosted app, or `http://localhost:4000` for local dev.
+   - **Web app**: `https://ciphernest-vault.vercel.app` for the hosted app, or `http://localhost:5173` for local dev.
+6. Sign in with your CipherNest email and password (and TOTP code if enabled). Open a login page, pick an item under **On this site** and press **Fill**.
+
+Notes:
+
+- Changing your password, resetting it or rotating the vault key requires signing in again.
+- Every paired or signed-in extension appears in **Security -> Sessions** and can be revoked there.
+- The web app also ships `/link-extension` and the API has `/auth/extension-link` and `/auth/extension-session` for a password-free pairing build (`chrome.identity.launchWebAuthFlow`). This unpacked extension build does not request the `identity` permission and uses password sign-in only.
+- Full details, architecture and limitations: [extension/README.md](extension/README.md).
 
 ---
 
@@ -187,6 +251,17 @@ docker-compose.yml  self-hosted stack: db, api, web (nginx)
 
 ---
 
+## Testing and walkthrough
+
+- **Web app walkthrough (WebM video, 56 s):** [docs/walkthrough.webm](docs/walkthrough.webm) — sign in, browse the vault, reveal and copy a password, create a new encrypted secret, search, create and open a one-time share link (then show it is consumed), lock the vault and unlock it again.
+- **Browser extension walkthrough (WebM video, 9 s):** [docs/walkthrough-extension.webm](docs/walkthrough-extension.webm) — load the unpacked extension, point it at the live API and web app, sign in inside the popup and search the vault.
+- **Extension autofill (WebM video, 14 s):** [docs/walkthrough-autofill.webm](docs/walkthrough-autofill.webm) — click **Fill** in the popup and watch the username and password land in a demo login form.
+- All videos are also attached to the [latest release](https://github.com/An0nym0us92/CipherNest/releases/latest). Sign up and email verification with the 6-digit code were done on the live site; the screenshots above show each step.
+- **Manual checklist:** sign up at `/signup` -> verify with the emailed code -> create a secret -> reload (vault stays unlocked) -> **Lock vault** -> unlock with the password -> share a one-time link -> open it once -> sign in on the extension -> autofill a login form.
+- **Automated:** backend and frontend unit suites, Playwright end-to-end journeys (`frontend/e2e/vault.spec.ts`), and the GitHub Actions CI workflow (`.github/workflows/ci.yml`) running lint, backend and frontend checks on every push.
+
+---
+
 ## Scripts and checks
 
 | Location  | Command                                | Effect                                           |
@@ -203,12 +278,16 @@ docker-compose.yml  self-hosted stack: db, api, web (nginx)
 
 ## Documentation
 
-| File                                       | Content                                                                   |
-| ------------------------------------------ | ------------------------------------------------------------------------- |
-| [docs/security.md](docs/security.md)       | encryption architecture, session security, abuse limits, known trade-offs |
-| [docs/deployment.md](docs/deployment.md)   | Docker self-host and Vercel + Neon walkthrough                            |
-| [extension/README.md](extension/README.md) | extension install and usage                                               |
-| [CONTRIBUTING.md](CONTRIBUTING.md)         | development rules and pull-request checklist                              |
+| File                                                               | Content                                                                   |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| [docs/security.md](docs/security.md)                               | encryption architecture, session security, abuse limits, known trade-offs |
+| [docs/deployment.md](docs/deployment.md)                           | Docker self-host and Vercel + Neon walkthrough                            |
+| [docs/walkthrough.webm](docs/walkthrough.webm)                     | screen recording of the web app walkthrough                               |
+| [docs/walkthrough-extension.webm](docs/walkthrough-extension.webm) | extension popup sign-in and vault recording                               |
+| [docs/walkthrough-autofill.webm](docs/walkthrough-autofill.webm)   | extension autofill recording                                              |
+| [docs/screenshots](docs/screenshots)                               | screenshots of the live app and the extension                             |
+| [extension/README.md](extension/README.md)                         | extension install, browser support and usage                              |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                                 | development rules and pull-request checklist                              |
 
 ---
 

@@ -3,6 +3,16 @@
 A Manifest V3 extension that signs in to your CipherNest account and autofills
 logins on the sites you visit. Secrets decrypt locally, inside the extension.
 
+## Supported browsers
+
+| Browser                                               | Status                          |
+| ----------------------------------------------------- | ------------------------------- |
+| Google Chrome                                         | Supported (tested)              |
+| Microsoft Edge                                        | Supported (Chromium, MV3)       |
+| Other Chromium-based browsers (Brave, Opera, Vivaldi) | Expected to work; not tested    |
+| Firefox                                               | Not supported (MV3 differences) |
+| Safari                                                | Not supported                   |
+
 ## How it works
 
 - **Sign-in** happens inside the popup: it calls `/auth/prelogin` for the
@@ -24,30 +34,56 @@ logins on the sites you visit. Secrets decrypt locally, inside the extension.
 - **On this site** ranks items whose `url`/`website` field matches the
   current tab's domain first. **Fill** targets the last normal tab via the
   service worker and fills with real input events (React/Vue friendly).
-- **Auto-save**: when you log into a site, the content script queues the
-  credentials (only while signed in, only when the toggle is on) and the
-  popup offers to encrypt and save them - toggle it in the vault footer.
+- **Auto-save**: when you log into a site, the content script hands the
+  credentials to the service worker (only while signed in). With **Auto-save**
+  ON (the default), the login is encrypted and saved straight to the vault;
+  with it OFF, the capture waits in session storage and the popup shows
+  **Save this login?**. The toggle is in the vault footer.
 - **Live data**: the popup fetches fresh on open, every minute while open,
   and whenever you refocus it.
 
-## Install (unpacked, dev)
+## Install (unpacked)
 
-1. `chrome://extensions` → enable **Developer mode** → **Load unpacked** →
-   pick this `extension/` folder.
-2. Click the toolbar icon - the popup opens on the landing screen →
-   **Get started** → sign in. The API (`http://localhost:4000`) and web-app
-   (`http://localhost:5173`) origins come prefilled for local dev - no setup
-   needed. On a custom deployment, point them at your origins once under
-   **Server settings**; they are remembered.
-3. Visit any login page → pick an item → **Fill**.
+1. Open `chrome://extensions` (Chrome) or `edge://extensions` (Edge), enable
+   **Developer mode**, click **Load unpacked**, and pick this `extension/` folder.
+   Pin CipherNest to the toolbar.
+2. Click the toolbar icon - the popup opens on the landing screen ->
+   **Get started**.
+3. Open **Server settings** and point the extension at your instance:
+   - API server: `https://ciphernest-vault-api.vercel.app` for the hosted app,
+     or `http://localhost:4000` for local dev.
+   - Web app: `https://ciphernest-vault.vercel.app` for the hosted app,
+     or `http://localhost:5173` for local dev.
+     The values are saved and remembered. For local dev they are prefilled.
+4. Sign in with your CipherNest email and password (plus the TOTP code if
+   2FA is on). On a fresh account, verify your email in the web app first.
+5. Visit any login page -> click the icon -> pick an item under **On this
+   site** -> **Fill**.
+
+## Permissions
+
+| Permission                                | Why it is needed                                                                       |
+| ----------------------------------------- | -------------------------------------------------------------------------------------- |
+| `storage`                                 | Save server URLs, session token, theme and the in-memory vault key (`storage.session`) |
+| `tabs`                                    | Find the last normal tab to fill, and read its domain for **On this site**             |
+| `clipboardWrite`                          | Copy a password from the vault popup                                                   |
+| `<all_urls>` host access + content script | Fill username/password fields and detect submitted login forms on any site             |
 
 ## Notes & limitations
 
 - Works with TOTP accounts (inline 2FA at sign-in).
-- Vault key rotation or a password reset requires signing in again.
+- Vault key rotation, a password reset or a password change requires signing
+  in again.
+- The extension can only fill forms that use standard visible username and
+  password inputs; cross-origin iframes and shadow-DOM forms may not fill.
+- Auto-save only runs while you are signed in and unlocked in the extension.
 - `vendor/noble/` is `@noble/hashes` vendored for the Argon2id KDF - keep it
   in sync with the frontend version.
-- Firefox is not targeted (MV3 differences); Chrome/Edge are supported.
-- An optional password-free pairing flow also exists: the web app's
-  `/link-extension` page can hand a session + ECDH-wrapped vault key to a
-  companion extension build (`/auth/extension-link` + `/auth/extension-session`).
+- Every signed-in extension shows up in the web app under
+  **Security -> Sessions** and can be revoked there.
+- An optional password-free pairing flow exists on the server and web app: the
+  web app's `/link-extension` page can hand a session + ECDH-wrapped vault key
+  to a companion extension build (`/auth/extension-link` +
+  `/auth/extension-session`, using `chrome.identity.launchWebAuthFlow`). This
+  unpacked build does not request the `identity` permission and uses password
+  sign-in only.
