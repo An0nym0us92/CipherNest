@@ -71,13 +71,13 @@ the Sharing page.
 
 ## Tech stack
 
-| Layer        | Tools                                                                                          |
-| ------------ | ---------------------------------------------------------------------------------------------- |
+| Layer        | Tools                                                                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Frontend** | React 19, Vite, Material Design 3 token theme (cyberpunk light/dark) on Tailwind CSS v4, TanStack Query, Radix UI, React Hook Form, `uqr` for QR codes |
-| **Backend**  | Express 5, TypeScript (strict), Zod, Prisma 7, Pino, Helmet                                    |
-| **Crypto**   | Argon2id via `@noble/hashes`, Web Crypto AES-256-GCM, ECDH P-256, WebAuthn PRF                 |
-| **Data**     | PostgreSQL, Prisma migrations, IndexedDB key store                                             |
-| **Deploy**   | Docker Compose self-host, Vercel serverless + Neon Postgres                                    |
+| **Backend**  | Express 5, TypeScript (strict), Zod, Prisma 7, Pino, Helmet                                                                                            |
+| **Crypto**   | Argon2id via `@noble/hashes`, Web Crypto AES-256-GCM, ECDH P-256, WebAuthn PRF                                                                         |
+| **Data**     | PostgreSQL, Prisma migrations, IndexedDB key store                                                                                                     |
+| **Deploy**   | Docker Compose self-host, Vercel serverless + Neon Postgres                                                                                            |
 
 ---
 
